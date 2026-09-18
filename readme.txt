@@ -4,7 +4,7 @@ Tags: Укрпошта, доставка, відділення, тариф, по
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -84,6 +84,9 @@ The office picker targets the classic checkout. Order meta is also captured on t
 4. The chosen post office on the order screen in the admin.
 
 == Changelog ==
+
+= 1.2.1 =
+* Security: stored API keys are now encrypted with AES-256 (OpenSSL) instead of the old XOR obfuscation, which some hosting antivirus scanners flagged and deleted. Keys saved by earlier versions keep working.
 
 = 1.2.0 =
 * International shipments: the rate for a destination outside Ukraine is calculated from the country and the parcel weight (no post office involved).
