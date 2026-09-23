@@ -3,7 +3,7 @@
  * Plugin Name: CatCode Shipping with Ukrposhta for WooCommerce
  * Plugin URI: https://catcode.com.ua/modules/ukrposhta-shipping-for-woocommerce/
  * Description: Ukrposhta delivery for WooCommerce: the customer picks region, city and post office at checkout from the official Address Classifier, and the delivery price is quoted live. Shipment (barcode) creation and sticker printing come in a later update.
- * Version: 1.2.1
+ * Version: 1.2.2
  * Requires at least: 5.6
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'UPWC_VERSION', '1.2.1' );
+define( 'UPWC_VERSION', '1.2.2' );
 define( 'UPWC_FILE', __FILE__ );
 define( 'UPWC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'UPWC_URL', plugin_dir_url( __FILE__ ) );
@@ -61,7 +61,7 @@ add_action(
 			add_action(
 				'admin_notices',
 				static function () {
-					echo '<div class="notice notice-error"><p>' . esc_html__( 'Ukrposhta Shipping for WooCommerce requires an active WooCommerce installation.', 'catcode-shipping-with-ukrposhta-for-woocommerce' ) . '</p></div>';
+					echo '<div class="notice notice-error"><p>' . esc_html__( 'CatCode Shipping with Ukrposhta for WooCommerce requires an active WooCommerce installation.', 'catcode-shipping-with-ukrposhta-for-woocommerce' ) . '</p></div>';
 				}
 			);
 			return;

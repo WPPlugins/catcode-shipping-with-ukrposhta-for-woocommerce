@@ -1,10 +1,10 @@
 === CatCode Shipping with Ukrposhta for WooCommerce ===
 Contributors: catcodestudio
-Tags: Укрпошта, доставка, відділення, тариф, посилка
+Tags: woocommerce, shipping, ukrposhta, ukraine, delivery
 Requires at least: 5.6
-Tested up to: 7.1
+Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Ukrposhta (Укрпошта) shipping for WooCommerce — post office picker at 
 
 == Description ==
 
-Ukrposhta Shipping for WooCommerce integrates the official Ukrposhta (Укрпошта) API into your store:
+CatCode Shipping with Ukrposhta for WooCommerce integrates the official Ukrposhta (Укрпошта) API into your store:
 
 * **Checkout picker** — customers choose region → city → post office, backed by the official Ukrposhta Address Classifier. The selected post index is stored on the order.
 * **Live tariff** — domestic delivery price is fetched from the Ukrposhta eCom API (`/domestic/delivery-price`); a configurable flat rate is used as fallback. Optional free shipping over a threshold.
@@ -23,20 +23,6 @@ To fetch the address classifier and the tariff you need a Ukrposhta eCom **Beare
 Shipment (barcode / ТТН) creation, sticker printing and cash-on-delivery ship in a later update, once verified end-to-end against a live contract.
 
 Ukrposhta is a third-party service. This plugin is an independent integration built by CatCode; it is not affiliated with, endorsed by or sponsored by Ukrposhta.
-
-= Опис українською =
-
-Плагін додає доставку Укрпоштою у WooCommerce: покупець обирає область, місто і відділення прямо на сторінці оформлення замовлення, а вартість доставки рахується наживо.
-
-* Вибір відділення з офіційного Адресного класифікатора Укрпошти — область, місто, відділення; індекс зберігається в замовленні.
-* Тариф по Україні через eCom API Укрпошти (`/domestic/delivery-price`), з фіксованою ставкою як запасним варіантом і безкоштовною доставкою від суми замовлення.
-* Міжнародний тариф за країною і вагою.
-* Довідники кешуються, тож оформлення замовлення не чекає на API.
-* Bearer-ключ зберігається в зашифрованому вигляді.
-
-Створення накладної (штрихкоду), друк наліпок і післяплата — в наступному оновленні, після живої перевірки на договорі.
-
-Укрпошта — сторонній сервіс. Цей плагін є незалежною інтеграцією від CatCode і не афілійований з Укрпоштою.
 
 == Installation ==
 
@@ -76,14 +62,12 @@ Yes. The Address Classifier and tariff both require a Bearer issued by Ukrposhta
 = Does it support the block checkout? =
 The office picker targets the classic checkout. Order meta is also captured on the Store API (block) checkout path.
 
-== Screenshots ==
-
-1. The Ukrposhta method and the post office picker in the WooCommerce checkout.
-2. Region, city and post office selected — the index is stored on the order.
-3. Plugin settings: eCom Bearer, sender postcode, fallback rate and free shipping threshold.
-4. The chosen post office on the order screen in the admin.
-
 == Changelog ==
+
+= 1.2.2 =
+* The post-office picker now works on the block-based Checkout (the "Checkout" block), where it did not appear at all: the customer chose "Ukrposhta" and had no way to pick a region, a city or an office. The widget mounted only into a container the classic checkout prints, read the chosen rate from classic `shipping_method` inputs that the block checkout does not have, wrote the address into classic `#shipping_*` field ids, and re-mounted only on jQuery's `updated_checkout`, which the block checkout never fires. All four now handle both checkouts.
+* A block checkout order can no longer be placed with the Ukrposhta rate and no post office - the same check the classic checkout already had now also runs on the Store API path.
+* The script is also enqueued when the Checkout block sits on a page other than the one configured as the WooCommerce checkout page.
 
 = 1.2.1 =
 * Security: stored API keys are now encrypted with AES-256 (OpenSSL) instead of the old XOR obfuscation, which some hosting antivirus scanners flagged and deleted. Keys saved by earlier versions keep working.

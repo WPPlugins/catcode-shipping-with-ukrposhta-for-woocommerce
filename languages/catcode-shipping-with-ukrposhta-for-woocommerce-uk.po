@@ -1,8 +1,8 @@
-# Ukrainian translation for the Ukrposhta Shipping for WooCommerce plugin.
+# Ukrainian translation for the CatCode Shipping with Ukrposhta for WooCommerce plugin.
 # Copyright (C) CatCode
 msgid ""
 msgstr ""
-"Project-Id-Version: Ukrposhta Shipping for WooCommerce\n"
+"Project-Id-Version: CatCode Shipping with Ukrposhta for WooCommerce\n"
 "Report-Msgid-Bugs-To: https://catcode.com.ua/\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -104,7 +104,7 @@ msgstr "Відділення:"
 msgid "Post index:"
 msgstr "Індекс:"
 
-msgid "Ukrposhta Shipping for WooCommerce requires an active WooCommerce installation."
+msgid "CatCode Shipping with Ukrposhta for WooCommerce requires an active WooCommerce installation."
 msgstr "Для роботи плагіна потрібен активний WooCommerce."
 
 msgid "Ukrposhta delivery"
