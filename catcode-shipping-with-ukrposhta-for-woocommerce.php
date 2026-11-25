@@ -3,7 +3,7 @@
  * Plugin Name: CatCode Shipping with Ukrposhta for WooCommerce
  * Plugin URI: https://catcode.com.ua/modules/ukrposhta-shipping-for-woocommerce/
  * Description: Ukrposhta delivery for WooCommerce: the customer picks region, city and post office at checkout from the official Address Classifier, and the delivery price is quoted live. Shipment (barcode) creation and sticker printing come in a later update.
- * Version: 1.2.6
+ * Version: 1.2.7
  * Requires at least: 5.6
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -21,7 +21,53 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'UPWC_VERSION', '1.2.6' );
+/*
+ * The full version (sold on catcode.com.ua) lives in its own folder and ships the same
+ * classes and settings. While it is loaded or active this copy stays out of the way, so
+ * the two never collide and the full version keeps working on the same data.
+ */
+if (
+	( static function () {
+		if ( defined( 'UPWC_FILE' ) && __FILE__ !== UPWC_FILE ) {
+			return true;
+		}
+		$active = (array) get_option( 'active_plugins', array() );
+		if ( is_multisite() ) {
+			$active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+		}
+		foreach ( $active as $plugin ) {
+			if ( 'ukrposhta-shipping-for-woocommerce.php' === basename( (string) $plugin ) && file_exists( WP_PLUGIN_DIR . '/' . $plugin ) ) {
+				return true;
+			}
+		}
+		return false;
+	} )()
+) {
+	add_action(
+		'admin_notices',
+		static function () {
+			if ( ! current_user_can( 'activate_plugins' ) ) {
+				return;
+			}
+			echo '<div class="notice notice-info"><p>'
+				. esc_html__( 'The full version of this plugin from catcode.com.ua is active, so this copy is switched off and the full version runs on the same settings. You can deactivate or delete "CatCode Shipping with Ukrposhta for WooCommerce": its settings and data stay while the full version is installed.', 'catcode-shipping-with-ukrposhta-for-woocommerce' )
+				. '</p></div>';
+		}
+	);
+	// Still declared while switched off, or WooCommerce lists this copy as incompatible.
+	add_action(
+		'before_woocommerce_init',
+		static function () {
+			if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+				\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+				\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
+			}
+		}
+	);
+	return;
+}
+
+define( 'UPWC_VERSION', '1.2.7' );
 define( 'UPWC_FILE', __FILE__ );
 define( 'UPWC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'UPWC_URL', plugin_dir_url( __FILE__ ) );

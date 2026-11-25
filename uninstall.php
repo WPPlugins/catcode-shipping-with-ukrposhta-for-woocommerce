@@ -8,6 +8,11 @@
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
+// The full version from catcode.com.ua uses the same settings and post office table: leave them while it is installed.
+if ( glob( WP_PLUGIN_DIR . '/*/ukrposhta-shipping-for-woocommerce.php' ) ) {
+	return;
+}
+
 global $wpdb;
 
 $upwc_table = $wpdb->prefix . 'upwc_offices';

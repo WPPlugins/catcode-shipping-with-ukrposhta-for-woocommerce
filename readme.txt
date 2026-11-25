@@ -1,116 +1,134 @@
-=== CatCode Shipping with Ukrposhta for WooCommerce ===
+=== CatCode Shipping with Ukrposhta – Post Office Picker & Delivery Rates for WooCommerce ===
 Contributors: catcodestudio
-Tags: woocommerce, shipping, ukrposhta, ukraine, delivery
+Tags: ukrposhta, укрпошта, доставка, shipping, ukraine
 Requires at least: 5.6
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.6
+Stable tag: 1.2.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Ukrposhta (Укрпошта) shipping for WooCommerce — post office picker at checkout and live delivery tariff.
+Ukrposhta (Укрпошта) shipping for WooCommerce: region, city and post office picker at checkout, live delivery rates through the Ukrposhta eCom API.
 
 == Description ==
 
-CatCode Shipping with Ukrposhta for WooCommerce integrates the official Ukrposhta (Укрпошта) API into your store:
+Ukrposhta shipping for WooCommerce stores in Ukraine. The customer picks a region, a city and a Ukrposhta post office right in the checkout, and the delivery price in the order total comes from the Ukrposhta eCom API instead of a flat guess.
 
-* **Checkout picker** — customers choose region → city → post office, backed by the official Ukrposhta Address Classifier. The selected post index is stored on the order.
-* **Live tariff** — domestic delivery price is fetched from the Ukrposhta eCom API (`/domestic/delivery-price`); a configurable flat rate is used as fallback. Optional free shipping over a threshold.
-* **Encrypted credentials** — the Bearer key is stored obfuscated at rest.
+Ukrposhta (Укрпошта) is the national postal operator of Ukraine with post offices in almost every town and village. Its tariff depends on the recipient's post index, so the shop needs the exact office, not a free-text address.
 
-To fetch the address classifier and the tariff you need a Ukrposhta eCom **Bearer** (issued by your Ukrposhta manager after signing the eCom contract). Enter it under **WooCommerce → Settings → Shipping → Ukrposhta**.
+**What it does**
 
-Shipment (barcode / ТТН) creation, sticker printing and cash-on-delivery ship in a later update, once verified end-to-end against a live contract.
+* Post office picker at checkout: region → city → post office, from the official Ukrposhta Address Classifier. The post index is saved on the order.
+* City search also accepts Latin spelling: "Drohobych" finds Дрогобич.
+* Live delivery rate from the Ukrposhta eCom API, Ukrposhta Standard or Ukrposhta Express. A fallback rate is used when the API does not answer.
+* Free shipping above an order total you set.
+* Optional declared value (insured parcel) and the cash-on-delivery commission, added only for the payment methods you mark as cash on delivery.
+* International rates: for a destination outside Ukraine the rate is quoted by country and weight, with transport type, package type and currency settings.
+* The chosen office is shown on the order screen, on the thank-you page, in the customer account and in order e-mails.
+* Works with the classic checkout and the block checkout. Compatible with HPOS.
+* The eCom Bearer key is stored encrypted. Sandbox mode (dev.ukrposhta.ua) for tests.
+
+**Need shipments and labels?**
+
+The Pro version of Ukrposhta for WooCommerce on catcode.com.ua adds shipments (barcodes) from the order in one click with cash on delivery, labels 100×100, A4 and A5 as PDF, bulk actions in the order list, the form 103a registry for handing over a batch, and delivery statuses with "Completed" after the parcel is delivered. This free plugin works on its own and has no time limit.
 
 Ukrposhta is a third-party service. This plugin is an independent integration built by CatCode; it is not affiliated with, endorsed by or sponsored by Ukrposhta.
 
+= Укрпошта для WooCommerce — опис українською =
+
+Доставка Укрпоштою для інтернет-магазину на WooCommerce. Покупець обирає область, місто і відділення Укрпошти прямо на сторінці оформлення замовлення, а вартість доставки рахується за тарифом Укрпошти через eCom API.
+
+* Вибір відділення Укрпошти: область → місто → відділення з офіційного Адресного класифікатора, поштовий індекс зберігається в замовленні.
+* Пошук міста розуміє і латиницю: «Drohobych» знайде Дрогобич.
+* Живий тариф Укрпошти (Стандарт або Експрес), запасна ставка, якщо API не відповів.
+* Безкоштовна доставка від суми замовлення.
+* Оголошена цінність і комісія за післяплату лише для обраних способів оплати.
+* Міжнародна доставка: тариф за країною і вагою.
+* Обране відділення видно в замовленні, на сторінці подяки, в кабінеті покупця і в листах.
+* Працює з класичним і блоковим оформленням замовлення, сумісний з HPOS.
+
+Потрібен договір eCom з Укрпоштою: Bearer-ключ видає ваш менеджер Укрпошти. Відправлення (ШКІ), ярлики, реєстр 103а і статуси доставки є в Pro-версії на catcode.com.ua.
+
+Укрпошта — сторонній сервіс. Цей плагін є незалежною інтеграцією і не афілійований з Укрпоштою.
+
 == Installation ==
 
-1. Upload the plugin to `/wp-content/plugins/` and activate it.
-2. Go to WooCommerce → Settings → Shipping, add the **Ukrposhta** method to a shipping zone.
-3. Enter your eCom Bearer and sender postcode. Save.
-4. Enable the method. The office picker appears on the checkout.
+1. Install and activate the plugin (WooCommerce must be active).
+2. Go to WooCommerce → Settings → Shipping and add the "Ukrposhta" method to a shipping zone.
+3. Enter your eCom Bearer key and the sender post index. Save.
+4. Enable the method. The post office picker appears on the checkout as soon as the customer chooses Ukrposhta.
 
 == External services ==
 
-This plugin connects to the official Ukrposhta eCom API so the store can show real
-post offices and real delivery prices at checkout. Nothing is sent anywhere else.
+This plugin connects to the official Ukrposhta eCom API so the store can show real post offices and real delivery prices at checkout. Nothing is sent anywhere else.
 
-**Ukrposhta eCom API and Address Classifier** (https://www.ukrposhta.ua, or
-https://dev.ukrposhta.ua when the Sandbox option is enabled).
+**Ukrposhta eCom API and Address Classifier** (https://www.ukrposhta.ua, or https://dev.ukrposhta.ua when the Sandbox option is enabled).
 
-* When: while a customer is choosing a post office at checkout, and whenever the
-  delivery price for a cart has to be quoted.
-* What is sent for the address lookup: the region, the city name being typed and
-  the chosen city id. No customer name, e-mail, phone or order data.
-* What is sent for the price quote: the sender post index from the settings, the
-  chosen post office index, the total weight and dimensions of the cart, and -
-  only when you enable them - the order total as the declared value and the
-  cash-on-delivery amount.
+* When: while a customer is choosing a post office at checkout, and whenever the delivery price for a cart has to be quoted.
+* What is sent for the address lookup: the region, the city name being typed and the chosen city id. No customer name, e-mail, phone or order data.
+* What is sent for the price quote: the sender post index from the settings, the chosen post office index, the total weight and dimensions of the cart, and - only when you enable them - the order total as the declared value and the cash-on-delivery amount.
 * Authentication: the eCom Bearer key you enter in the plugin settings.
 * Terms of service: https://www.ukrposhta.ua/ua/informatsiia-pro-poslugu
 * Privacy policy: https://www.ukrposhta.ua/ua/polityka-konfidentsiinosti
 
-Using this plugin therefore means the store agrees to Ukrposhta's terms; the key
-is issued by Ukrposhta after an eCom contract is signed.
+Using this plugin therefore means the store agrees to Ukrposhta's terms; the key is issued by Ukrposhta after an eCom contract is signed.
 
 == Frequently Asked Questions ==
 
-= Do I need a Ukrposhta contract? =
-Yes. The Address Classifier and tariff both require a Bearer issued by Ukrposhta after signing the eCom contract.
+= Where do I get the Ukrposhta API key? =
+The eCom Bearer key is issued by your Ukrposhta manager after you sign the eCom contract. Enter it under WooCommerce → Settings → Shipping → Ukrposhta.
 
-= Does it support the block checkout? =
-The office picker targets the classic checkout. Order meta is also captured on the Store API (block) checkout path.
+= Do I need a contract with Ukrposhta? =
+Yes. Both the Address Classifier (post offices) and the tariff need the Bearer key, and Ukrposhta issues it only under an eCom contract.
+
+= Does it work with the block checkout? =
+Yes. The post office picker works on the classic checkout and on the Checkout block, and an order with the Ukrposhta rate cannot be placed without a post office on either.
+
+= How is the delivery price calculated? =
+From the sender post index, the recipient's post office index, the cart weight and dimensions, and the service type (Standard or Express). If the API does not answer, the fallback rate from the settings is used. You can also set free shipping above an order total.
+
+= Is cash on delivery supported? =
+The free plugin adds the Ukrposhta cash-on-delivery commission to the rate for the payment methods you list (the standard WooCommerce one is `cod`). Shipments with cash on delivery are created in the Pro version.
+
+= Can it create shipments (ТТН, barcodes) and print labels? =
+Not in this free plugin. Shipments from the order, PDF labels, the 103a registry and delivery statuses are in the Pro version on catcode.com.ua.
+
+= Where does the shop manager see the chosen post office? =
+In the "Ukrposhta" box on the order screen (city, post office, post index), and in the order totals on the thank-you page, in the customer account and in e-mails.
+
+== Screenshots ==
+
+1. Checkout: the "Доставка Укрпоштою" widget with the region list from the Ukrposhta Address Classifier.
+2. Classic checkout with region, city and post office chosen; the Ukrposhta rate is in the order total.
+3. Shipping method settings: eCom Bearer, sender post index, service type, fallback rate, free shipping, declared value, cash on delivery, international shipments.
+4. Order screen: the Ukrposhta box with the chosen city, post office and post index.
 
 == Changelog ==
 
+= 1.2.7 =
+* Fixed: while the full version from catcode.com.ua is installed, deleting this copy keeps the shared settings and the post office table. Without the full version, deleting still removes everything.
+* Changed: while the full version is active, this copy switches itself off instead of loading next to it (no more PHP warnings).
+
 = 1.2.6 =
-* Fixed: uninstalling the plugin now also removes its settings (woocommerce_ukrposhta_settings, including the API tokens) and the city search cache.
+* Fixed: uninstalling also removes the settings (including the API tokens) and the city search cache.
 
-= 1.2.5 =
-* Fixed: a guest who creates an account at checkout (or on the order confirmation page) no longer gets the post office as the new account's address.
-
-= 1.2.4 =
-* Fixed: after an Ukrposhta order WooCommerce saved the post office as the logged-in shopper's billing and shipping address (block and classic checkout), so the next checkout offered the office instead of the shopper's own address. The order still gets the office; the account keeps the shopper's address.
-
-= 1.2.3 =
-* Fixed: an office picked earlier no longer leaks into an order shipped by another method (courier, Nova Poshta) - such orders used to show an "Ukrposhta post office" row in the e-mails and on the order screen.
-* Fixed: on the block checkout, when the only available rate was another method, the picker still opened and wrote the office into the address fields; the chosen rate is now read from the cart. The international rate no longer opens the post-office picker either.
-* Switching from Ukrposhta to another method puts the shopper's own address back into the fields instead of the office.
+= 1.2.3 – 1.2.5 =
+* Fixed: the post office no longer becomes the shopper's account address (also for a guest who registers at checkout); the order still gets the office.
+* Fixed: an office picked earlier no longer leaks into an order shipped by another method; switching away from Ukrposhta restores the shopper's own address.
 
 = 1.2.2 =
-* The post-office picker now works on the block-based Checkout (the "Checkout" block), where it did not appear at all: the customer chose "Ukrposhta" and had no way to pick a region, a city or an office. The widget mounted only into a container the classic checkout prints, read the chosen rate from classic `shipping_method` inputs that the block checkout does not have, wrote the address into classic `#shipping_*` field ids, and re-mounted only on jQuery's `updated_checkout`, which the block checkout never fires. All four now handle both checkouts.
-* A block checkout order can no longer be placed with the Ukrposhta rate and no post office - the same check the classic checkout already had now also runs on the Store API path.
-* The script is also enqueued when the Checkout block sits on a page other than the one configured as the WooCommerce checkout page.
+* The post office picker works on the block-based Checkout; a block checkout order cannot be placed with the Ukrposhta rate and no post office.
 
 = 1.2.1 =
-* Security: stored API keys are now encrypted with AES-256 (OpenSSL) instead of the old XOR obfuscation, which some hosting antivirus scanners flagged and deleted. Keys saved by earlier versions keep working.
+* Security: stored API keys are encrypted with AES-256 (OpenSSL). Keys saved by earlier versions keep working.
 
 = 1.2.0 =
-* International shipments: the rate for a destination outside Ukraine is calculated from the country and the parcel weight (no post office involved).
-* Transport type, package type, content category and tariff currency are configurable; an unavailable country/package combination reports Ukrposhta's own reason to the log instead of quoting the domestic flat rate.
+* International shipments: the rate outside Ukraine by country and weight; transport type, package type, content category and currency settings.
 
-= 1.1.1 =
-* Source strings are now English with a bundled Ukrainian translation, so the plugin can be translated into any language.
-* Checkout widget labels are translatable too - they used to be hard-coded in JavaScript.
+= 1.1.0 – 1.1.1 =
+* Live tariff fixed (every quote used to fall back to the flat rate); re-rate on office or payment change; COD commission only for COD methods.
+* Order screen box, the office on the thank-you page, in the account and in e-mails; Latin city search; optional declared value.
+* English source strings with a bundled Ukrainian translation.
 
-= 1.1.0 =
-* Fixed: the delivery price no longer sticks to the first quote — changing the post office (or the payment method) now re-rates the cart.
-* Fixed: cash-on-delivery commission was added to every order, including prepaid ones. It is now charged only for the payment methods you list as COD.
-* Added: order screen box with the chosen city, post office and post index — the meta was stored but invisible to the shop manager.
-* Added: the chosen post office is shown on the thank-you page, in the customer account and in order e-mails.
-* Added: the checkout refuses to go through with Ukrposhta selected but no post office chosen.
-* Added: declared value is now optional — turn it off to quote a cheaper tariff without insurance.
-* Added: city search falls back to transliteration, so "Drohobych" finds Дрогобич.
-* Fixed: the picker no longer renders on the "order received" page and stays hidden until Ukrposhta is the selected shipping method.
-* Fixed: the office cache compared local time against the database clock in UTC.
-* Fixed: the tariff request never returned a price - measurements have to be sent inside `parcels`, and a sender index starting with 0 (01001) was cast to a number and rejected. Every quote used to fall back to the flat rate.
-* Fixed: switching the payment method now refreshes the delivery price instead of leaving a stale one on screen.
-* Added: the picker restores the chosen office after a page reload.
-
-= 1.0.1 =
-* Works on hosts without the mbstring extension - city search and parcel description no longer fail silently.
-* Lowered requirements to WordPress 5.6 / WooCommerce 6.0 / PHP 7.4.
-
-= 1.0.0 =
-* Initial release — checkout post-office picker and live tariff.
+= 1.0.0 – 1.0.1 =
+* Initial release: checkout post office picker and live tariff. Works without mbstring; WordPress 5.6 / WooCommerce 6.0 / PHP 7.4.
