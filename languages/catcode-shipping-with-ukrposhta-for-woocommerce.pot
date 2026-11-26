@@ -1,155 +1,286 @@
-# Ukrainian translation for the CatCode Shipping with Ukrposhta for WooCommerce plugin.
-# Copyright (C) CatCode
+# Copyright (C) 2026 CatCode
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: CatCode Shipping with Ukrposhta for WooCommerce\n"
-"Report-Msgid-Bugs-To: https://catcode.com.ua/\n"
-"Language: uk\n"
+"Project-Id-Version: CatCode Shipping with Ukrposhta for WooCommerce 1.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/p\n"
+"POT-Creation-Date: 2026-11-08T11:25:30+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11) ? 0 : ((n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20)) ? 1 : 2);\n"
 "X-Domain: catcode-shipping-with-ukrposhta-for-woocommerce\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
+#. Plugin Name of the plugin
+#: catcode-shipping-with-ukrposhta-for-woocommerce.php
+msgid "CatCode Shipping with Ukrposhta for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: catcode-shipping-with-ukrposhta-for-woocommerce.php
+msgid "https://catcode.com.ua/modules/ukrposhta-shipping-for-woocommerce/"
+msgstr ""
+
+#. Description of the plugin
+#: catcode-shipping-with-ukrposhta-for-woocommerce.php
+msgid "Ukrposhta delivery for WooCommerce: the customer picks region, city and post office at checkout from the official Address Classifier, and the delivery price is quoted live."
+msgstr ""
+
+#. Author of the plugin
+#: catcode-shipping-with-ukrposhta-for-woocommerce.php
+msgid "CatCode"
+msgstr ""
+
+#. Author URI of the plugin
+#: catcode-shipping-with-ukrposhta-for-woocommerce.php
+msgid "https://catcode.com.ua"
+msgstr ""
+
+#: includes/Admin/OrderMetaBox.php:34 includes/Checkout/Picker.php:118 includes/Pro/Admin.php:549 includes/Pro/Admin.php:654 includes/Pro/Admin.php:658 includes/Shipping/Method.php:22 includes/Shipping/Method.php:33
 msgid "Ukrposhta"
 msgstr ""
 
-msgid "Ukrposhta delivery: the customer picks a post office at checkout (region -> city -> office) and the tariff is quoted live."
-msgstr ""
-
-msgid "Enable"
-msgstr ""
-
-msgid "Show Ukrposhta at checkout"
-msgstr ""
-
-msgid "Method title"
-msgstr ""
-
-msgid "Ukrposhta - delivery to a post office"
-msgstr ""
-
-msgid "Test environment"
-msgstr ""
-
-msgid "Sandbox (dev.ukrposhta.ua)"
-msgstr ""
-
-msgid "Bearer eCom"
-msgstr ""
-
-msgid "Issued by Ukrposhta once your eCom contract is signed. Needed for both the address classifier and the tariff. Stored encrypted. Leave empty to keep the current key."
-msgstr ""
-
-msgid "Sender post index"
-msgstr ""
-
-msgid "Post index the parcels are sent from. Required for the tariff."
-msgstr ""
-
-msgid "Service type"
-msgstr ""
-
-msgid "Ukrposhta Standard"
-msgstr ""
-
-msgid "Ukrposhta Express"
-msgstr ""
-
-msgid "Fallback rate, UAH"
-msgstr ""
-
-msgid "Used when the API is unreachable or no recipient index has been chosen yet."
-msgstr ""
-
-msgid "Free shipping from, UAH"
-msgstr ""
-
-msgid "0 disables it."
-msgstr ""
-
-msgid "Declared value"
-msgstr ""
-
-msgid "Send the order total as the declared value"
-msgstr ""
-
-msgid "Ukrposhta charges a percentage for this: the quote gets higher, but the parcel is insured."
-msgstr ""
-
-msgid "Cash-on-delivery payment methods"
-msgstr ""
-
-msgid "Comma-separated payment method IDs. For these the Ukrposhta cash-on-delivery commission is added to the tariff. The standard WooCommerce method is <code>cod</code>."
-msgstr ""
-
-msgid "Widget accent colour"
-msgstr ""
-
-msgid "Please choose a region, a city and an Ukrposhta post office."
-msgstr ""
-
-msgid "Ukrposhta post office:"
-msgstr ""
-
+#: includes/Admin/OrderMetaBox.php:58
 msgid "Ukrposhta was not chosen for this order."
 msgstr ""
 
+#: includes/Admin/OrderMetaBox.php:63
 msgid "City:"
 msgstr ""
 
+#: includes/Admin/OrderMetaBox.php:65
 msgid "Post office:"
 msgstr ""
 
+#: includes/Admin/OrderMetaBox.php:67
 msgid "Post index:"
 msgstr ""
 
-msgid "CatCode Shipping with Ukrposhta for WooCommerce requires an active WooCommerce installation."
-msgstr ""
-
+#: includes/Checkout/Picker.php:102 includes/Pro/Customer.php:45 includes/Pro/Customer.php:59
 msgid "Ukrposhta delivery"
 msgstr ""
 
+#: includes/Checkout/Picker.php:103
 msgid "Region"
 msgstr ""
 
+#: includes/Checkout/Picker.php:104
 msgid "Choose a region…"
 msgstr ""
 
+#: includes/Checkout/Picker.php:105
 msgid "City"
 msgstr ""
 
+#: includes/Checkout/Picker.php:106
 msgid "Choose a region first"
 msgstr ""
 
+#: includes/Checkout/Picker.php:107
 msgid "Start typing the name…"
 msgstr ""
 
+#: includes/Checkout/Picker.php:108
 msgid "Post office"
 msgstr ""
 
+#: includes/Checkout/Picker.php:109
 msgid "Choose a city first"
 msgstr ""
 
+#: includes/Checkout/Picker.php:110
 msgid "Pick a post office or an index…"
 msgstr ""
 
+#: includes/Checkout/Picker.php:111
 msgid "Searching…"
 msgstr ""
 
+#: includes/Checkout/Picker.php:112
 msgid "Loading…"
 msgstr ""
 
+#: includes/Checkout/Picker.php:113
 msgid "Loading regions…"
 msgstr ""
 
+#: includes/Checkout/Picker.php:114
 msgid "Regions are unavailable. Check the connection to Ukrposhta."
 msgstr ""
 
+#: includes/Checkout/Picker.php:115 includes/Checkout/Picker.php:116
 msgid "Nothing found"
 msgstr ""
 
+#: includes/Checkout/Picker.php:117
 msgid "No post offices here"
+msgstr ""
+
+#: includes/Checkout/Picker.php:248 includes/Checkout/Picker.php:268
+msgid "Please choose a region, a city and an Ukrposhta post office."
+msgstr ""
+
+#: includes/Checkout/Picker.php:358
+msgid "Ukrposhta post office:"
+msgstr ""
+
+#: includes/Pro/Admin.php:482 includes/Shipping/Method.php:92
+msgid "Declared value"
+msgstr ""
+
+#: includes/Shipping/Method.php:23
+msgid "Ukrposhta delivery: the customer picks a post office at checkout (region -> city -> office) and the tariff is quoted live."
+msgstr ""
+
+#: includes/Shipping/Method.php:42
+msgid "Enable"
+msgstr ""
+
+#: includes/Shipping/Method.php:44
+msgid "Show Ukrposhta at checkout"
+msgstr ""
+
+#: includes/Shipping/Method.php:48
+msgid "Method title"
+msgstr ""
+
+#: includes/Shipping/Method.php:50
+msgid "Ukrposhta - delivery to a post office"
+msgstr ""
+
+#: includes/Shipping/Method.php:53
+msgid "Test environment"
+msgstr ""
+
+#: includes/Shipping/Method.php:55
+msgid "Sandbox (dev.ukrposhta.ua)"
+msgstr ""
+
+#: includes/Shipping/Method.php:59
+msgid "Bearer eCom"
+msgstr ""
+
+#: includes/Shipping/Method.php:61
+msgid "Issued by Ukrposhta once your eCom contract is signed. Needed for both the address classifier and the tariff. Stored encrypted. Leave empty to keep the current key."
+msgstr ""
+
+#: includes/Shipping/Method.php:65
+msgid "Sender post index"
+msgstr ""
+
+#: includes/Shipping/Method.php:67
+msgid "Post index the parcels are sent from. Required for the tariff."
+msgstr ""
+
+#: includes/Shipping/Method.php:71
+msgid "Service type"
+msgstr ""
+
+#: includes/Shipping/Method.php:74
+msgid "Ukrposhta Standard"
+msgstr ""
+
+#: includes/Shipping/Method.php:75
+msgid "Ukrposhta Express"
+msgstr ""
+
+#: includes/Shipping/Method.php:80
+msgid "Fallback rate, UAH"
+msgstr ""
+
+#: includes/Shipping/Method.php:82
+msgid "Used when the API is unreachable or no recipient index has been chosen yet."
+msgstr ""
+
+#: includes/Shipping/Method.php:86
+msgid "Free shipping from, UAH"
+msgstr ""
+
+#: includes/Shipping/Method.php:88
+msgid "0 disables it."
+msgstr ""
+
+#: includes/Shipping/Method.php:94
+msgid "Send the order total as the declared value"
+msgstr ""
+
+#: includes/Shipping/Method.php:95
+msgid "Ukrposhta charges a percentage for this: the quote gets higher, but the parcel is insured."
+msgstr ""
+
+#: includes/Shipping/Method.php:99
+msgid "Cash-on-delivery payment methods"
+msgstr ""
+
+#: includes/Shipping/Method.php:101
+msgid "Comma-separated payment method IDs. For these the Ukrposhta cash-on-delivery commission is added to the tariff. The standard WooCommerce method is <code>cod</code>."
+msgstr ""
+
+#: includes/Shipping/Method.php:105
+msgid "International shipments"
+msgstr ""
+
+#: includes/Shipping/Method.php:107
+msgid "Quote deliveries outside Ukraine"
+msgstr ""
+
+#: includes/Shipping/Method.php:108
+msgid "The rate is keyed by destination country and weight, no post office is picked. Add this method to a zone that contains the countries you ship to."
+msgstr ""
+
+#: includes/Shipping/Method.php:112
+msgid "Transport type"
+msgstr ""
+
+#: includes/Shipping/Method.php:115
+msgid "Air"
+msgstr ""
+
+#: includes/Shipping/Method.php:116
+msgid "Ground"
+msgstr ""
+
+#: includes/Shipping/Method.php:121
+msgid "Package type"
+msgstr ""
+
+#: includes/Shipping/Method.php:132
+msgid "Not every type is available for every country: an unavailable combination is reported by Ukrposhta and the method is then not offered."
+msgstr ""
+
+#: includes/Shipping/Method.php:136
+msgid "Content category"
+msgstr ""
+
+#: includes/Shipping/Method.php:149
+msgid "Tariff currency"
+msgstr ""
+
+#: includes/Shipping/Method.php:155
+msgid "Some destinations (the US among them) are only quoted in USD."
+msgstr ""
+
+#: includes/Shipping/Method.php:159
+msgid "International fallback rate, UAH"
+msgstr ""
+
+#: includes/Shipping/Method.php:161
+msgid "Leave empty so a failed quote hides the method instead of inventing a price. The reason is written to WooCommerce - Status - Logs."
+msgstr ""
+
+#: includes/Shipping/Method.php:165
+msgid "Widget accent colour"
+msgstr ""
+
+#: includes/Shipping/Method.php:386
+msgid "international"
+msgstr ""
+
+#: catcode-shipping-with-ukrposhta-for-woocommerce.php:129
+msgid "CatCode Shipping with Ukrposhta for WooCommerce requires an active WooCommerce installation."
 msgstr ""
 
 #: catcode-shipping-with-ukrposhta-for-woocommerce.php
